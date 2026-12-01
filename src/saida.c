@@ -1,6 +1,45 @@
-/* Somente impressão: nenhuma etapa da compilação é feita aqui. */
+/* Mensagens, utilitários e impressão: nenhuma etapa da compilação é feita aqui. */
+#include <stdarg.h>
+#include <stdlib.h>
 #include <string.h>
 #include "saida.h"
+
+int erros_lexicos, erros_sintaticos, erros_semanticos;
+
+void erro_semantico(int linha, const char *fmt, ...)
+{
+    if (erros_lexicos > 0 || erros_sintaticos > 0)
+        return;
+
+    va_list ap;
+    va_start(ap, fmt);
+    if (linha > 0)
+        fprintf(stderr, "Erro semântico na linha %d: ", linha);
+    else
+        fprintf(stderr, "Erro semântico: ");
+    vfprintf(stderr, fmt, ap);
+    fprintf(stderr, "\n");
+    va_end(ap);
+    erros_semanticos++;
+}
+
+void verifica_limite(int n, int maximo, const char *o_que)
+{
+    if (n >= maximo) {
+        fprintf(stderr, "Erro: limite de %s excedido (%d)\n", o_que, maximo);
+        exit(1);
+    }
+}
+
+char *formata(const char *fmt, ...)
+{
+    char buf[512];
+    va_list ap;
+    va_start(ap, fmt);
+    vsnprintf(buf, sizeof buf, fmt, ap);
+    va_end(ap);
+    return strdup(buf);
+}
 
 const char *tipo_nome(Tipo t)
 {

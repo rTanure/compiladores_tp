@@ -19,7 +19,7 @@ static Descritor desc[MAX_DESC];
 static int       n_desc;
 static int       lider[MAX_QUADS];
 static FILE     *alvo;
-static int       funcao_atual;  /* função cujo código está sendo gerado */
+static int       funcao_gerada; /* função cujo código está sendo gerado */
 
 static int eh_constante(const char *nome)
 {
@@ -257,9 +257,9 @@ static void gera_chamada(int i)
 
     salva_vivos(i);
 
-    if (f == &funcoes[funcao_atual]) {
+    if (f == &funcoes[funcao_gerada]) {
         for (int k = 0; k < n_simbolos; k++)
-            if (simbolos[k].funcao == funcao_atual)
+            if (simbolos[k].funcao == funcao_gerada)
                 salvos[n_salvos++] = simbolos[k].lugar;
         for (int k = 0; k < n_desc; k++)
             if (eh_temporario(desc[k].nome) && usado(desc[k].nome, i, i + 1))
@@ -326,7 +326,7 @@ void gera_codigo_alvo(FILE *saida)
         imprime_quad(alvo, q);
 
         if (!strcmp(q->op, "func")) {
-            funcao_atual = (int)(funcao_busca(q->result) - funcoes);
+            funcao_gerada = (int)(funcao_busca(q->result) - funcoes);
             fprintf(alvo, "%s:\n", q->result);
         } else if (!strcmp(q->op, "label")) {
             fprintf(alvo, "%s:\n", q->result);
@@ -348,7 +348,7 @@ void gera_codigo_alvo(FILE *saida)
             salva_vivos(i);
             if (q->arg1)
                 carrega_fixo(0, q->arg1);
-            emite(strcmp(funcoes[funcao_atual].nome, "principal") ? "RET" : "HALT");
+            emite(strcmp(funcoes[funcao_gerada].nome, "principal") ? "RET" : "HALT");
         } else {
             gera_operacao(i);
         }

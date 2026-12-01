@@ -5,10 +5,9 @@
 #include <string.h>
 #include <ctype.h>
 #include "parser.tab.h"
+#include "saida.h"
 
 #define YY_USER_ACTION yylloc.first_line = yylineno;
-
-int erros_lexicos = 0;
 
 static void erro_lexico(const char *descricao)
 {
