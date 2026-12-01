@@ -22,6 +22,7 @@ ADD_FLEX_BISON_DEPENDENCY(scanner parser)
 add_executable(compilador
     ${BISON_parser_OUTPUTS}
     ${FLEX_scanner_OUTPUTS}
+    src/assembly.c
     src/saida.c
 )
 

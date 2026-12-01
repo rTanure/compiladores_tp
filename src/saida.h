@@ -1,4 +1,4 @@
-/* Estruturas compartilhadas e funções de impressão. */
+/* Declarações compartilhadas entre os módulos. */
 #ifndef SAIDA_H
 #define SAIDA_H
 
@@ -37,6 +37,12 @@ extern Funcao    funcoes[];
 extern Quadrupla codigo[];
 extern int       n_simbolos, n_funcoes, n_quads;
 
+/* parser.y */
+void    verifica_limite(int n, int maximo, const char *o_que);
+int     eh_temporario(const char *nome);
+Funcao *funcao_busca(const char *nome);
+
+/* saida.c */
 const char *tipo_nome(Tipo t);
 
 void imprime_tabela_simbolos(FILE *out);
