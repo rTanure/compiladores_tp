@@ -1,0 +1,14 @@
+int principal() {
+    int a;
+    int b;
+    int c;
+    int d;
+    int resultado;
+
+    a = 1;
+    b = 1;
+    c = 0;
+    d = 9;
+
+    resultado = (a + b) * c - d;
+}

@@ -1,5 +1,5 @@
 int TOTAL;
-float TAXA;
+int TAXA;
 
 int calcularFatorial(int n) {
     if (n <= 1) {
@@ -8,7 +8,7 @@ int calcularFatorial(int n) {
     return n * calcularFatorial(n - 1);
 }
 
-float calcularMedia(float soma, int quantidade) {
+int calcularMedia(int soma, int quantidade) {
     return soma / quantidade;
 }
 
@@ -27,7 +27,7 @@ int verificarPar(int numero) {
 int principal() {
     int i;
     int pares;
-    float media;
+    int media;
 
     TAXA = 2;
     i = 0;
@@ -43,7 +43,7 @@ int principal() {
         i = i + 1;
     }
 
-    media = calcularMedia(TAXA * 4.0, pares);
+    media = calcularMedia(TAXA * 4, pares);
     exibirTotal(calcularFatorial(5));
     return -pares;
 }

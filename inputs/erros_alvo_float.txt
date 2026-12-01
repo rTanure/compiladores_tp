@@ -1,0 +1,8 @@
+float calcularMedia(float soma, int quantidade) {
+    return soma / quantidade;
+}
+
+int principal() {
+    float media;
+    media = calcularMedia(10, 4);
+}
