@@ -1,0 +1,39 @@
+Tabela de símbolos:
+  Nome                 Tipo     Escopo               Memória
+  principal            int      função             -
+  n                    int      principal            n
+  i                    int      principal            i
+  resultado            int      principal            resultado
+
+Código de três endereços:
+principal:
+    n = 1
+    resultado = 1
+    i = 2
+L1:
+    t1 = i <= n
+    ifFalse t1 goto L2
+    t2 = resultado * i
+    resultado = t2
+    t3 = i + 1
+    i = t3
+    goto L1
+L2:
+    return 
+
+Quádruplas:
+ Nº  op          arg1                 arg2         result
+   0  func        -                    -            principal
+   1  =           1                    -            n
+   2  =           1                    -            resultado
+   3  =           2                    -            i
+   4  label       -                    -            L1
+   5  <=          i                    n            t1
+   6  ifFalse     t1                   -            L2
+   7  *           resultado            i            t2
+   8  =           t2                   -            resultado
+   9  +           i                    1            t3
+  10  =           t3                   -            i
+  11  goto        -                    -            L1
+  12  label       -                    -            L2
+  13  return      -                    -            -

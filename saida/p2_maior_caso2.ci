@@ -1,0 +1,44 @@
+Tabela de símbolos:
+  Nome                 Tipo     Escopo               Memória
+  principal            int      função             -
+  a                    int      principal            a
+  b                    int      principal            b
+  c                    int      principal            c
+  maior                int      principal            maior
+
+Código de três endereços:
+principal:
+    a = 9
+    b = 4
+    c = 9
+    t1 = a >= b
+    ifFalse t1 goto L1
+    maior = a
+    goto L2
+L1:
+    maior = b
+L2:
+    t2 = c > maior
+    ifFalse t2 goto L3
+    maior = c
+L3:
+    return 
+
+Quádruplas:
+ Nº  op          arg1                 arg2         result
+   0  func        -                    -            principal
+   1  =           9                    -            a
+   2  =           4                    -            b
+   3  =           9                    -            c
+   4  >=          a                    b            t1
+   5  ifFalse     t1                   -            L1
+   6  =           a                    -            maior
+   7  goto        -                    -            L2
+   8  label       -                    -            L1
+   9  =           b                    -            maior
+  10  label       -                    -            L2
+  11  >           c                    maior        t2
+  12  ifFalse     t2                   -            L3
+  13  =           c                    -            maior
+  14  label       -                    -            L3
+  15  return      -                    -            -

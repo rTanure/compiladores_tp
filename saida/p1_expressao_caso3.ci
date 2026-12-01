@@ -1,0 +1,33 @@
+Tabela de símbolos:
+  Nome                 Tipo     Escopo               Memória
+  principal            int      função             -
+  a                    int      principal            a
+  b                    int      principal            b
+  c                    int      principal            c
+  d                    int      principal            d
+  resultado            int      principal            resultado
+
+Código de três endereços:
+principal:
+    a = 1
+    b = 1
+    c = 0
+    d = 9
+    t1 = a + b
+    t2 = t1 * c
+    t3 = t2 - d
+    resultado = t3
+    return 
+
+Quádruplas:
+ Nº  op          arg1                 arg2         result
+   0  func        -                    -            principal
+   1  =           1                    -            a
+   2  =           1                    -            b
+   3  =           0                    -            c
+   4  =           9                    -            d
+   5  +           a                    b            t1
+   6  *           t1                   c            t2
+   7  -           t2                   d            t3
+   8  =           t3                   -            resultado
+   9  return      -                    -            -
