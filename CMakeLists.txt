@@ -22,8 +22,7 @@ ADD_FLEX_BISON_DEPENDENCY(scanner parser)
 add_executable(compilador
     ${BISON_parser_OUTPUTS}
     ${FLEX_scanner_OUTPUTS}
-    src/tabela.c
-    src/quad.c
+    src/saida.c
 )
 
 target_include_directories(compilador PRIVATE

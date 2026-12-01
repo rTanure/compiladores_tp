@@ -10,41 +10,12 @@
 
 int erros_lexicos = 0;
 
-static void erro_lexico(const char *descricao, const char *dica)
+static void erro_lexico(const char *descricao)
 {
-    fprintf(stderr, "Erro léxico na linha %d: %s '%s'\n      Dica: %s\n",
-            yylineno, descricao, yytext, dica);
+    fprintf(stderr, "Erro léxico na linha %d: %s '%s'\n", yylineno, descricao, yytext);
     erros_lexicos++;
 }
 
-static const char *dica_id(const char *s)
-{
-    int minuscula = 0, maiuscula = 0, sublinhado = 0;
-    for (; *s; s++) {
-        if (islower((unsigned char)*s))      minuscula = 1;
-        else if (isupper((unsigned char)*s)) maiuscula = 1;
-        else if (*s == '_')                  sublinhado = 1;
-    }
-    if (yytext[0] == '_')
-        return "identificadores não podem começar com '_'";
-    if (isupper((unsigned char)yytext[0]) && minuscula)
-        return "globais usam só MAIÚSCULAS (MAX_SIZE); funções começam com minúscula (calcularSoma)";
-    if (islower((unsigned char)yytext[0]) && maiuscula && sublinhado)
-        return "funções usam camelCase sem '_' (calcularSoma); locais usam só minúsculas (total_geral)";
-    return "use MAIÚSCULAS (global), snake_case (local) ou camelCase (função)";
-}
-
-static const char *dica_char(char c)
-{
-    switch (c) {
-        case '&': return "o E lógico é '&&'";
-        case '|': return "o OU lógico é '||'";
-        case '.': return "o ponto só é válido dentro de um float (ex.: 3.14)";
-        default:  return "caractere não pertence à linguagem";
-    }
-}
-
-/* Palpite do token que o programador pretendia escrever num identificador inválido. */
 static int token_id_invalido(void)
 {
     if (isupper((unsigned char)yytext[0]))
@@ -84,17 +55,16 @@ FLOAT           [0-9]+\.[0-9]+
 {INT}           { return token_texto(TK_INT); }
 {FLOAT}         { return token_texto(TK_FLOAT); }
 
-    /* Números malformados são devolvidos como literais para o parser não se perder. */
-{INT}{ID_GERAL}         { erro_lexico("inteiro malformado", "números não podem conter letras; separe do identificador com espaço ou operador"); return token_texto(TK_INT); }
-{FLOAT}{ID_GERAL}       { erro_lexico("float malformado", "números não podem conter letras; separe do identificador com espaço ou operador"); return token_texto(TK_FLOAT); }
-{INT}(\.{INT}){2,}      { erro_lexico("float malformado", "um único ponto decimal é permitido (ex.: 3.14)"); return token_texto(TK_FLOAT); }
-{INT}\.                 { erro_lexico("float malformado", "faltam dígitos depois do ponto (ex.: 5.0)"); return token_texto(TK_FLOAT); }
-\.{INT}                 { erro_lexico("float malformado", "faltam dígitos antes do ponto (ex.: 0.5)"); return token_texto(TK_FLOAT); }
+{INT}{ID_GERAL}         { erro_lexico("inteiro malformado"); return token_texto(TK_INT); }
+{FLOAT}{ID_GERAL}       { erro_lexico("float malformado"); return token_texto(TK_FLOAT); }
+{INT}(\.{INT}){2,}      { erro_lexico("float malformado"); return token_texto(TK_FLOAT); }
+{INT}\.                 { erro_lexico("float malformado"); return token_texto(TK_FLOAT); }
+\.{INT}                 { erro_lexico("float malformado"); return token_texto(TK_FLOAT); }
 
 {GLOBAL}        { return token_texto(TK_ID_GLOBAL); }
 {LOCAL}         { return token_texto(TK_ID_LOCAL); }
 {FUNCAO}        { return token_texto(TK_ID_FUNC); }
-{ID_GERAL}      { erro_lexico("identificador inválido", dica_id(yytext)); return token_texto(token_id_invalido()); }
+{ID_GERAL}      { erro_lexico("identificador inválido"); return token_texto(token_id_invalido()); }
 
 ">="            { return TK_OP_GEQ; }
 "<="            { return TK_OP_LEQ; }
@@ -121,4 +91,4 @@ FLOAT           [0-9]+\.[0-9]+
 
 [ \t\r\n]+      { }
 
-.               { erro_lexico("caractere inválido", dica_char(yytext[0])); }
+.               { erro_lexico("caractere inválido"); }
