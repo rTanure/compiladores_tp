@@ -1,54 +1,51 @@
 # Compilador (Flex + Bison)
 
-Análise léxica, sintática e semântica, com geração de código de três endereços (quádruplas).
+Compila a linguagem do grupo até o Assembly da máquina hipotética do Aho.
 
 ## Dependências
-- gcc, make, cmake >= 3.10
-- flex >= 2.6
-- bison >= 3.6
+gcc, make, cmake, flex, bison
 
 ## Como rodar
-- `make` — compila e roda `inputs/input.txt`
-- `make INPUT=inputs/ok.txt` — roda outro arquivo
-- `make test` — roda todos os testes em `inputs/`
+```bash
+make                          # compila o projeto e traduz inputs/input.txt
+make INPUT=inputs/ok.txt      # traduz outro arquivo
+make programas                # traduz todos os problemas de programas/
+make test                     # casos válidos e inválidos
+make clean                    # apaga a pasta build/
+```
 
-## A linguagem
-Tipos: `int`, `float` (e `void` como retorno). Comandos: declaração, atribuição, `if`/`else`,
-`while`, `return` e chamada de função. A função de entrada é `principal`.
+Direto, depois de compilar:
+```bash
+./build/compilador programas/p1_expressao_caso1.txt          # grava em saida/
+./build/compilador programas/p1_expressao_caso1.txt outra/   # escolhe a pasta
+```
 
-| Elemento        | Convenção                  | Exemplo         |
-|-----------------|----------------------------|-----------------|
-| Global          | MAIÚSCULAS                 | `SOMA`, `MAX_N` |
-| Local/parâmetro | minúsculas (snake_case)    | `total_geral`   |
-| Função          | verbo + Termo (camelCase)  | `calcularSoma`  |
+## Saída
+Para `programa.txt`:
 
-Operadores: `+ - * / %`, `== != < > <= >=`, `&& || !`, `-` unário.
+| Arquivo | Conteúdo |
+|---|---|
+| `saida/programa.ci` | tabela de símbolos, código de três endereços e quádruplas |
+| `saida/programa.asm` | código-alvo |
 
-## Estrutura
-- `src/lexer.l` — analisador léxico (erros com dicas)
-- `src/parser.y` — gramática, verificações semânticas e geração de código
-- `src/tabela.c` — escopos, tabela de símbolos e tabela de funções
-- `src/quad.c` — quádruplas, temporários (`t1`...) e rótulos (`L1`...)
+Se houver erro léxico, sintático ou semântico, nada é gerado. Programas com `float`
+geram só o código intermediário.
 
-## Verificações semânticas
-Variável/função declarada antes do uso, declaração duplicada no escopo, compatibilidade de
-tipos (`int` → `float` é implícito, o inverso é erro), `%` e operadores lógicos só com `int`,
-quantidade e tipos dos argumentos, `return` coerente com o tipo da função, função `void` fora de
-expressão e existência de `principal`. Se houver erro léxico ou sintático, a análise semântica
-não é executada; se houver qualquer erro, nenhum código é gerado.
+## Executando no simulador
+1. Abra o simulador do Moodle.
+2. Apague a **Memória inicial** (os valores são definidos no próprio programa).
+3. Clique em **Abrir .asm**, escolha o arquivo em `saida/`, depois **Preparar código** e **Executar**.
+4. Confira os valores no quadro **Memória**.
 
-## Quádruplas `(op, arg1, arg2, result)`
-| op                   | arg1  | arg2 | result | texto              |
-|----------------------|-------|------|--------|--------------------|
-| `+ - * / % < ...`    | a     | b    | t      | `t = a + b`        |
-| `-` `!` `inttofloat` | a     | –    | t      | `t = - a`          |
-| `=`                  | a     | –    | x      | `x = a`            |
-| `label`              | –     | –    | L      | `L:`               |
-| `goto`               | –     | –    | L      | `goto L`           |
-| `ifFalse`            | c     | –    | L      | `ifFalse c goto L` |
-| `param`              | a     | –    | –      | `param a`          |
-| `call`               | f     | n    | t / –  | `t = call f, n`    |
-| `return`             | a / – | –    | –      | `return a`         |
-
-Condições relacionais viram uma temporária (`t = a > b`) e o `ifFalse` testa essa temporária.
-`&&` e `||` avaliam os dois lados (sem curto-circuito).
+## Organização
+| Arquivo | Conteúdo |
+|---|---|
+| `src/lexer.l` | análise léxica |
+| `src/parser.y` | gramática e erros sintáticos |
+| `src/tabela.c`, `.h` | tabela de símbolos e escopos |
+| `src/semantico.c`, `.h` | verificação de tipos e ações semânticas |
+| `src/intermediario.c`, `.h` | quádruplas, temporários e rótulos |
+| `src/assembly.c`, `.h` | geração do código-alvo (Assembly) |
+| `src/saida.c`, `.h` | mensagens de erro, utilitários e impressão |
+| `src/main.c` | executa as etapas e grava as saídas |
+| `programas/` | problemas do trabalho |
